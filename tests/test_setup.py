@@ -166,6 +166,9 @@ async def test_setup_all_platforms(hass, enable_custom_integrations, caplog) -> 
             assert entity is not None
             assert entity.native_current_temperature == current
             assert entity.native_target_temperature == target
+            assert entity.target_temperature_step == (
+                1.0 if key == "boiler_climate" else 0.1
+            )
             if hasattr(climate.ClimateEntity, "native_temperature_unit"):
                 assert entity.native_temperature_unit == UnitOfTemperature.CELSIUS
             else:

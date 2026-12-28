@@ -74,6 +74,10 @@ class BoilerClimateEntity(StoutPlusClimateEntity):
     """Control heating by the boiler water temperature."""
 
     _attr_translation_key = "boiler_temperature"
+    # The boiler panel and controller use whole-degree steps for the heat
+    # carrier setpoint (45, 46, 47, ...).  Keep fractional steps only for the
+    # separate room-temperature entity.
+    _attr_target_temperature_step = 1.0
 
     def __init__(
         self,
